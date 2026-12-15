@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Pictures — Spot the Difference</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="brand">
+      <h1>Twin Pictures</h1>
+      <p class="tagline">Spot the difference</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><span class="stat-label">Scene</span><span id="stat-level" class="stat-value">1 · Sunny Garden</span></div>
+      <div class="stat big"><span class="stat-label">Differences left</span><span id="stat-remaining" class="stat-value">7</span></div>
+      <div class="stat"><span class="stat-label">Found</span><span id="stat-found" class="stat-value">0 / 7</span></div>
+      <div class="stat"><span class="stat-label">Time</span><span id="stat-time" class="stat-value">0:00</span></div>
+      <div class="stat"><span class="stat-label">Score</span><span id="stat-score" class="stat-value">0</span></div>
+      <div class="stat"><span class="stat-label">Mistakes</span><span id="stat-mistakes" class="stat-value">0</span></div>
+    </div>
+    <div class="controls">
+      <button id="btn-hint" type="button">Hint <span id="hint-count">(3)</span></button>
+      <button id="btn-pause" type="button">Pause</button>
+      <button id="btn-restart" type="button">Restart</button>
+      <button id="btn-sound" type="button">Sound: on</button>
+    </div>
+  </header>
+
+  <main id="stage">
+    <figure class="panel" id="panel-left">
+      <figcaption><span class="panel-tag">Original</span></figcaption>
+      <canvas id="canvas-left" width="640" height="480" aria-label="Original picture. Click a spot that differs from the changed picture."></canvas>
+    </figure>
+    <div id="divider" aria-hidden="true"><span>vs</span></div>
+    <figure class="panel" id="panel-right">
+      <figcaption><span class="panel-tag changed">Changed</span></figcaption>
+      <canvas id="canvas-right" width="640" height="480" aria-label="Changed picture. Click a spot that differs from the original picture."></canvas>
+    </figure>
+
+    <div id="overlay" hidden>
+      <div class="overlay-card">
+        <h2 id="overlay-title">Twin Pictures</h2>
+        <p id="overlay-text">Two pictures look the same… but they are not. Click every spot where they differ.</p>
+        <ul id="overlay-list"></ul>
+        <div class="overlay-buttons">
+          <button id="btn-primary" type="button">Play</button>
+          <button id="btn-secondary" type="button" hidden>Replay scene</button>
+        </div>
+        <p class="overlay-keys">Mouse: click either picture · Keyboard: arrows move the ring, Enter marks, Tab switches picture, H hint, P pause, R restart</p>
+      </div>
+    </div>
+  </main>
+
+  <footer id="footer">
+    <p id="message" role="status" aria-live="polite">Find all 7 differences. Click either picture.</p>
+    <div id="progress" aria-hidden="true"></div>
+  </footer>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
